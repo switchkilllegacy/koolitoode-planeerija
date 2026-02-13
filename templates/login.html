@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Logi sisse</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="box">
+        <h2>📚 Tere tulemast!</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %} {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form action="/login" method="POST">
+          <label>Kasutajanimi</label>
+          <input type="text" name="username" required placeholder="nt. mart" />
+
+          <label>Parool</label>
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="******"
+          />
+
+          <button type="submit">Logi sisse</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 15px">
+          Pole kontot? <a href="/register">Registreeri siin</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

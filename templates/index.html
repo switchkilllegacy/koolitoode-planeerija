@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Minu Ülesanded</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2>👋 Tere, {{ user['username'] }}!</h2>
+          <p style="color: gray; margin: 0">
+            Kasutaja: @{{ user['username'] }}
+          </p>
+        </div>
+        <a
+          href="/logout"
+          style="
+            color: #e74c3c;
+            font-size: 0.9em;
+            text-decoration: none;
+            border: 1px solid #e74c3c;
+            padding: 5px 10px;
+            border-radius: 4px;
+          "
+          >Logi välja</a
+        >
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="{{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <div
+        style="
+          background: #f8f9fa;
+          padding: 20px;
+          border-radius: 8px;
+          margin-bottom: 30px;
+          border: 1px solid #eee;
+        "
+      >
+        <h3 style="margin-top: 0; color: #2c3e50">➕ Lisa uus ülesanne</h3>
+
+        <form action="/add_task" method="POST" style="display: grid; gap: 15px">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div>
+              <label style="font-size: 0.9em; font-weight: bold"
+                >Õppeaine</label
+              >
+              <input
+                list="subjects"
+                name="subject"
+                required
+                placeholder="nt. Matemaatika"
+                autocomplete="off"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                "
+              />
+              <datalist id="subjects">
+                {% for sub in subjects %}
+                <option value="{{ sub['name'] }}">{% endfor %}</option>
+              </datalist>
+            </div>
+
+            <div>
+              <label style="font-size: 0.9em; font-weight: bold">Tähtaeg</label>
+              <input
+                type="date"
+                name="deadline"
+                required
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                "
+              />
+            </div>
+          </div>
+
+          <div>
+            <input
+              type="text"
+              name="title"
+              required
+              placeholder="Mis on vaja teha? (nt. Harjutus 5)"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+              "
+            />
+          </div>
+
+          <div>
+            <input
+              type="text"
+              name="description"
+              placeholder="Lisainfo (valikuline)"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+              "
+            />
+          </div>
+
+          <button
+            type="submit"
+            style="
+              background-color: #4a90e2;
+              color: white;
+              padding: 12px;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+              font-weight: bold;
+            "
+          >
+            Lisa ülesanne
+          </button>
+        </form>
+      </div>
+
+      <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px">
+        📅 Sinu nimekiri
+      </h3>
+
+      {% if not tasks %}
+      <div
+        style="
+          text-align: center;
+          padding: 40px;
+          color: gray;
+          background: #fafafa;
+          border-radius: 8px;
+        "
+      >
+        <p>Sul pole hetkel ühtegi ülesannet.</p>
+        <p>Naudi vaba aega! 🎉</p>
+      </div>
+      {% else %}
+      <ul class="task-list">
+        {% for task in tasks %}
+        <li
+          class="task-item {% if task['status'] == 'done' %}done{% endif %} {% if task['is_overdue'] %}overdue{% endif %}"
+        >
+          <div style="flex-grow: 1">
+            <small
+              style="
+                color: #888;
+                text-transform: uppercase;
+                font-size: 0.75em;
+                font-weight: bold;
+                letter-spacing: 1px;
+              "
+            >
+              {{ task['subject_name'] }}
+            </small>
+
+            <h4 style="margin: 5px 0; font-size: 1.1em">
+              📌 {{ task['title'] }}
+            </h4>
+
+            <p style="margin: 0 0 5px 0; font-size: 0.95em; color: #555">
+              {{ task['description'] }}
+            </p>
+
+            <small style="color: #4a90e2; font-weight: bold">
+              ⏳ Tähtaeg: {{ task['pretty_deadline'] }}
+            </small>
+          </div>
+
+          <div class="actions">
+            {% if task['status'] == 'pending' %}
+            <a
+              href="{{ url_for('update_task_route', task_id=task['id'], action='done') }}"
+              title="Märgi tehtuks"
+              style="
+                text-decoration: none;
+                font-size: 1.5em;
+                margin-right: 10px;
+              "
+              >✅</a
+            >
+            {% else %}
+            <a
+              href="{{ url_for('update_task_route', task_id=task['id'], action='undo') }}"
+              title="Märgi tegemata"
+              style="
+                text-decoration: none;
+                font-size: 1.2em;
+                margin-right: 10px;
+              "
+              >↺</a
+            >
+            {% endif %}
+
+            <a
+              href="{{ url_for('edit_task', task_id=task['id']) }}"
+              title="Muuda"
+              style="
+                text-decoration: none;
+                font-size: 1.2em;
+                margin-right: 10px;
+              "
+              >✏️</a
+            >
+
+            <a
+              href="{{ url_for('update_task_route', task_id=task['id'], action='delete') }}"
+              title="Kustuta"
+              onclick="return confirm('Oled kindel, et soovid kustutada?');"
+              style="text-decoration: none; font-size: 1.2em"
+              >❌</a
+            >
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </body>
+</html>

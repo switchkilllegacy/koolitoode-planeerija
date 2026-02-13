@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Muuda ülesannet</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="box" style="width: 400px">
+        <h2>✏️ Muuda ülesannet</h2>
+
+        <form
+          action="{{ url_for('edit_task', task_id=task['id']) }}"
+          method="POST"
+        >
+          <label>Õppeaine</label>
+          <input
+            list="subjects"
+            name="subject"
+            required
+            value="{{ task['subject_name'] }}"
+            autocomplete="off"
+          />
+          <datalist id="subjects">
+            {% for sub in subjects %}
+            <option value="{{ sub['name'] }}">{% endfor %}</option>
+          </datalist>
+
+          <label>Pealkiri</label>
+          <input
+            type="text"
+            name="title"
+            required
+            value="{{ task['title'] }}"
+          />
+
+          <label>Kirjeldus</label>
+          <input
+            type="text"
+            name="description"
+            value="{{ task['description'] }}"
+          />
+
+          <label>Tähtaeg</label>
+          <input
+            type="date"
+            name="deadline"
+            required
+            value="{{ task['deadline'] }}"
+          />
+
+          <div style="display: flex; gap: 10px; margin-top: 20px">
+            <button type="submit" style="background: #4a90e2">Salvesta</button>
+            <a
+              href="{{ url_for('index') }}"
+              style="
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+                background: #95a5a6;
+                color: white;
+                border-radius: 4px;
+                text-decoration: none;
+              "
+              >Loobu</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Loo konto</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="box">
+        <h2>📝 Loo uus konto</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %} {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form action="/register" method="POST">
+          <label>Sinu täisnimi</label>
+          <input
+            type="text"
+            name="fullname"
+            required
+            placeholder="nt. Mart Tamm"
+          />
+
+          <label>Kasutajanimi</label>
+          <input
+            type="text"
+            name="username"
+            required
+            placeholder="Vali kasutajanimi"
+          />
+
+          <label>Parool</label>
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="Vali parool"
+          />
+
+          <button type="submit">Registreeri</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 15px">
+          Juba olemas? <a href="/login">Logi sisse</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

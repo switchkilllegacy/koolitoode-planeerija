@@ -1,0 +1,162 @@
+/* --- ÜLDINE SEADISTUS --- */
+:root {
+  --primary-color: #4a90e2; /* Ilus sinine */
+  --secondary-color: #f5f6fa; /* Hele taust */
+  --text-color: #2c3e50;
+  --danger-color: #e74c3c;
+  --success-color: #2ecc71;
+  --card-bg: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* --- LINGID --- */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- SISSELOGIMISE JA REGISTREERIMISE KASTID --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.box h2 {
+  margin-top: 0;
+  color: var(--primary-color);
+}
+
+.box input,
+.box select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.box button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.box button:hover {
+  background: #357abd;
+}
+
+/* --- TEATED (Flash messages) --- */
+.error {
+  color: var(--danger-color);
+  background: #fadbd8;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+}
+
+.success {
+  color: var(--success-color);
+  background: #d4efdf;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+}
+
+/* --- TÖÖLAUA (INDEX) JAOKS --- */
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  background: #fff;
+  border-left: 5px solid var(--primary-color);
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.task-item:hover {
+  transform: translateX(5px);
+}
+
+.task-item.done {
+  border-left-color: var(--success-color);
+  opacity: 0.7;
+  text-decoration: line-through;
+}
+
+.task-item.overdue {
+  border-left-color: var(--danger-color);
+}
+
+.actions a {
+  margin-left: 10px;
+  text-decoration: none;
+  font-size: 1.2em;
+}
+
+.task-item.overdue {
+  border-left-color: #e74c3c;
+  background-color: #fff5f5;
+}
+
+.task-item.overdue h4 {
+  color: #c0392b;
+}
