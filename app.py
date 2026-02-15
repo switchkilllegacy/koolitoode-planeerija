@@ -1,9 +1,13 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 # Impordime funktsioonid oma backend kaustast
 import backend.database_manager as db
 
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = "super_salajane_võti_kevadprojekt_2026"
+app.secret_key = os.getenv("SECRET_KEY", "mingi-suvaline-varuvõti")
 
 # Käivitame andmebaasi
 db.init_db()
@@ -119,4 +123,5 @@ def edit_task(task_id):
     return render_template('edit_task.html', task=task, subjects=subjects)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    debug_mode = os.getenv("DEBUG") == "True"
+    app.run(debug=debug_mode)
